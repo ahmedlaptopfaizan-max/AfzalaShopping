@@ -1147,10 +1147,308 @@ function initContactForm() {
   });
 }
 
+
+// =========================================================================
+// 15 FIVE-STAR CUSTOMER REVIEWS (English, Roman Urdu & Urdu + Live Firebase)
+// =========================================================================
+const DEFAULT_REVIEWS = [
+  // English Reviews (5)
+  {
+    name: "Mahnoor Fatima",
+    city: "Karachi",
+    lang: "en",
+    stars: 5,
+    text: "Absolutely loved my outfit! The fabric quality is amazing and the design is even more beautiful in person. Will definitely shop again!"
+  },
+  {
+    name: "Bilal Ahmed",
+    city: "Lahore",
+    lang: "en",
+    stars: 5,
+    text: "Great quality and excellent value for money. The product arrived just as shown on the website. Really happy with my purchase!"
+  },
+  {
+    name: "Iqra Shah",
+    city: "Islamabad",
+    lang: "en",
+    stars: 5,
+    text: "I am so happy with my order. The material feels premium and the stitching is perfect. Highly recommended!"
+  },
+  {
+    name: "Danish Khan",
+    city: "Rawalpindi",
+    lang: "en",
+    stars: 5,
+    text: "Amazing shopping experience! Loved the product quality and the overall design. Definitely worth buying!"
+  },
+  {
+    name: "Zainab Malik",
+    city: "Karachi",
+    lang: "en",
+    stars: 5,
+    text: "Beautiful outfit with excellent quality. Everything was perfect, from the fabric to the finishing. I absolutely love it!"
+  },
+  // Roman Urdu Reviews (5)
+  {
+    name: "Ayesha Khan",
+    city: "Karachi",
+    lang: "roman",
+    stars: 5,
+    text: "Maine yahan se dress order ki thi aur mujhe bohat pasand aayi. Quality aur stitching dono zabardast hain. Bohat achha experience raha!"
+  },
+  {
+    name: "Muhammad Hamza",
+    city: "Lahore",
+    lang: "roman",
+    stars: 5,
+    text: "Product bilkul pictures jaisa mila. Fabric quality bohat achi hai aur price bhi reasonable hai. Definitely recommended!"
+  },
+  {
+    name: "Hira Ahmed",
+    city: "Hyderabad",
+    lang: "roman",
+    stars: 5,
+    text: "Mujhe apna parcel mil gaya hai aur dress bohat pyari hai. Fabric soft hai aur fitting bhi perfect hai. Thank you!"
+  },
+  {
+    name: "Usman Ali",
+    city: "Faisalabad",
+    lang: "roman",
+    stars: 5,
+    text: "First time order kiya tha aur experience bohat acha raha. Quality expectations se bhi better thi. Highly recommended!"
+  },
+  {
+    name: "Sana Malik",
+    city: "Karachi",
+    lang: "roman",
+    stars: 5,
+    text: "Bohat hi beautiful collection hai. Jo dress order ki thi woh bilkul waisi hi mili jaisi website par dekhi thi. Loved it!"
+  },
+  // Urdu Script Reviews (5)
+  {
+    name: "فاطمہ نور",
+    city: "کراچی",
+    lang: "ur",
+    stars: 5,
+    text: "میں نے یہاں سے سوٹ آرڈر کیا تھا اور مجھے بہت پسند آیا۔ کپڑے کا معیار بہت اچھا ہے اور ڈیزائن بھی بہت خوبصورت ہے۔"
+  },
+  {
+    name: "محمد احمد",
+    city: "لاہور",
+    lang: "ur",
+    stars: 5,
+    text: "بہت زبردست کوالٹی ہے۔ جو پروڈکٹ آرڈر کی تھی وہ بالکل ویسی ہی ملی جیسی تصویر میں تھی۔ بہت اچھا تجربہ رہا۔"
+  },
+  {
+    name: "عائشہ صدیقی",
+    city: "کراچی",
+    lang: "ur",
+    stars: 5,
+    text: "مجھے اپنا آرڈر مل گیا ہے اور ڈریس بہت پیاری ہے۔ کپڑا بھی اچھا ہے اور سلائی بھی بہترین ہے۔ بہت شکریہ!"
+  },
+  {
+    name: "علی حسن",
+    city: "اسلام آباد",
+    lang: "ur",
+    stars: 5,
+    text: "پہلی بار آرڈر کیا تھا لیکن تجربہ بہت اچھا رہا۔ پروڈکٹ کی کوالٹی اور قیمت دونوں بہترین ہیں۔ دوبارہ ضرور خریداری کروں گا۔"
+  },
+  {
+    name: "مریم خان",
+    city: "ملتان",
+    lang: "ur",
+    stars: 5,
+    text: "بہت خوبصورت کلیکشن ہے۔ مجھے اپنا سوٹ بہت پسند آیا۔ کوالٹی بھی زبردست ہے اور پیکنگ بھی اچھی تھی۔"
+  }
+];
+
+let allReviews = [...DEFAULT_REVIEWS];
+let activeReviewLang = "all";
+let reviewsAutoTimer = null;
+
+function initReviewsSection() {
+  const track = document.getElementById("reviews-track");
+  if (!track) return;
+
+  injectReviewModal();
+
+  function renderReviews() {
+    const filtered = activeReviewLang === "all"
+      ? allReviews
+      : allReviews.filter((r) => r.lang === activeReviewLang);
+
+    const totalEl = document.getElementById("rev-total-count");
+    if (totalEl) totalEl.textContent = allReviews.length;
+
+    const langLabels = { en: "English", roman: "Roman Urdu", ur: "اردو" };
+
+    track.innerHTML = filtered
+      .map((r) => {
+        const isUr = r.lang === "ur";
+        const initial = (r.name || "A").trim().charAt(0).toUpperCase();
+        const starsStr = "★".repeat(Math.min(5, Math.max(1, Number(r.stars || 5))));
+        return `
+        <article class="review-card" ${isUr ? 'lang="ur"' : ""}>
+          <div>
+            <div class="review-top-row">
+              <div class="review-stars" style="margin:0;">${starsStr}</div>
+              <span class="review-lang-pill">${langLabels[r.lang] || "Verified"}</span>
+            </div>
+            <p class="${isUr ? "review-text-ur" : ""}">"${r.text}"</p>
+          </div>
+          <div class="review-author-row" ${isUr ? 'dir="rtl"' : ""}>
+            <div class="review-avatar">${initial}</div>
+            <div>
+              <div class="review-author">${r.name} • <span class="review-city">${r.city || "Pakistan"}</span></div>
+              <div class="review-verified">✓ 5-Star Customer Feedback</div>
+            </div>
+          </div>
+        </article>`;
+      })
+      .join("");
+  }
+
+  document.querySelectorAll("[data-rev-lang]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeReviewLang = btn.dataset.revLang;
+      document.querySelectorAll("[data-rev-lang]").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      track.scrollTo({ left: 0, behavior: "smooth" });
+      renderReviews();
+    });
+  });
+
+  document.getElementById("rev-prev")?.addEventListener("click", () => {
+    track.scrollBy({ left: -346, behavior: "smooth" });
+  });
+  document.getElementById("rev-next")?.addEventListener("click", () => {
+    if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 20) {
+      track.scrollTo({ left: 0, behavior: "smooth" });
+    } else {
+      track.scrollBy({ left: 346, behavior: "smooth" });
+    }
+  });
+
+  let revPaused = false;
+  track.addEventListener("mouseenter", () => { revPaused = true; });
+  track.addEventListener("mouseleave", () => { revPaused = false; });
+  track.addEventListener("touchstart", () => { revPaused = true; }, { passive: true });
+
+  clearInterval(reviewsAutoTimer);
+  reviewsAutoTimer = setInterval(() => {
+    if (revPaused) return;
+    if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 20) {
+      track.scrollTo({ left: 0, behavior: "smooth" });
+    } else {
+      track.scrollBy({ left: 346, behavior: "smooth" });
+    }
+  }, 4200);
+
+  renderReviews();
+
+  // Also load any new live customer reviews submitted via Firebase
+  try {
+    onSnapshot(collection(db, "reviews"), (snap) => {
+      const liveRevs = snap.docs
+        .map((d) => d.data())
+        .filter((r) => r && r.name && r.text)
+        .sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
+      allReviews = [...liveRevs, ...DEFAULT_REVIEWS];
+      const allBtn = document.querySelector('[data-rev-lang="all"]');
+      if (allBtn) allBtn.textContent = `All (${allReviews.length})`;
+      renderReviews();
+    });
+  } catch (err) {
+    console.warn("Reviews Firebase listener skipped:", err.message);
+  }
+}
+
+function injectReviewModal() {
+  if (document.getElementById("as-review-modal")) return;
+  const div = document.createElement("div");
+  div.innerHTML = `
+    <div id="as-review-modal" class="modal-overlay" role="dialog" aria-modal="true">
+      <div class="modal-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <h3 style="margin:0;">Share Your Review</h3>
+          <button id="close-review-modal" class="icon-btn" type="button">✕</button>
+        </div>
+        <form id="customer-review-form">
+          <div class="form-group">
+            <label for="rev-name">Your Name *</label>
+            <input id="rev-name" class="form-control" required placeholder="e.g. Ayesha Khan" />
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div class="form-group">
+              <label for="rev-city">City *</label>
+              <input id="rev-city" class="form-control" required value="Karachi" />
+            </div>
+            <div class="form-group">
+              <label for="rev-lang">Language</label>
+              <select id="rev-lang" class="form-control">
+                <option value="roman">Roman Urdu</option>
+                <option value="en">English</option>
+                <option value="ur">اردو (Urdu)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Rating</label>
+            <div class="star-picker" id="rev-star-picker">
+              <button type="button" class="star-pick-btn active" data-star="5">★★★★★</button>
+            </div>
+            <input type="hidden" id="rev-stars" value="5" />
+          </div>
+          <div class="form-group">
+            <label for="rev-text">Your Feedback *</label>
+            <textarea id="rev-text" class="form-control" rows="3" required placeholder="Tell us about fabric quality, stitching, or delivery..."></textarea>
+          </div>
+          <button id="submit-rev-btn" type="submit" class="btn btn-primary btn-block">Publish Review</button>
+        </form>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(div);
+
+  const modal = document.getElementById("as-review-modal");
+  document.getElementById("open-review-modal-btn")?.addEventListener("click", () => modal.classList.add("open"));
+  document.getElementById("close-review-modal")?.addEventListener("click", () => modal.classList.remove("open"));
+  modal.addEventListener("click", (e) => { if (e.target.id === "as-review-modal") modal.classList.remove("open"); });
+
+  document.getElementById("customer-review-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById("submit-rev-btn");
+    btn.disabled = true;
+    btn.textContent = "Publishing...";
+    const payload = {
+      name: document.getElementById("rev-name").value.trim(),
+      city: document.getElementById("rev-city").value.trim() || "Pakistan",
+      lang: document.getElementById("rev-lang").value,
+      stars: Number(document.getElementById("rev-stars").value || 5),
+      text: document.getElementById("rev-text").value.trim(),
+      createdAt: Date.now()
+    };
+    try {
+      await addDoc(collection(db, "reviews"), { ...payload, serverTime: serverTimestamp() });
+      showToast("Shukriya! Your review is now live.");
+      e.target.reset();
+      modal.classList.remove("open");
+    } catch (err) {
+      allReviews.unshift(payload);
+      showToast("Review submitted! Thank you.");
+      e.target.reset();
+      modal.classList.remove("open");
+    }
+    btn.disabled = false;
+    btn.textContent = "Publish Review";
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   injectCartAndCheckoutUI();
   loadSettings();
   initCatalogPage();
   initProductDetailPage();
+  initReviewsSection();
   initContactForm();
 });

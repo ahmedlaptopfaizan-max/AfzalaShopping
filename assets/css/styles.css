@@ -1,5 +1,6 @@
 /* Afzala Shopping — Theme 02: Blush Rose & Cream (Modern Pastel Elegance) */
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600&display=swap');
 
 :root {
   --bg: #FAF5F0;
@@ -1241,4 +1242,154 @@ button, input, select, textarea { font-family: 'Outfit', sans-serif; }
   .cat-strip-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .trending-track .product-card { flex: 0 0 215px; }
   .qv-grid { grid-template-columns: 1fr; gap: 16px; }
+}
+
+
+/* ==========================================================================
+   REVIEWS CAROUSEL PATCH (15 Multilingual 5-Star Reviews + Live Customer Form)
+   ========================================================================== */
+
+.reviews-summary-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+}
+.reviews-score-box {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.reviews-big-score {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--slate);
+  line-height: 1;
+}
+.reviews-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.rev-filter-btn {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--slate);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.rev-filter-btn:hover { border-color: var(--rose); color: var(--rose); }
+.rev-filter-btn.active {
+  background: var(--rose);
+  color: #FFFFFF;
+  border-color: var(--rose);
+}
+.reviews-track {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 4px 2px 14px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--blush) transparent;
+}
+.reviews-track .review-card {
+  flex: 0 0 330px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+}
+.reviews-track .review-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--blush);
+}
+.review-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.review-lang-pill {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--surface-tint);
+  color: var(--rose);
+}
+.review-text-ur {
+  font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', Tahoma, sans-serif;
+  direction: rtl;
+  text-align: right;
+  font-size: 15.5px !important;
+  line-height: 2.15 !important;
+  color: var(--slate) !important;
+}
+.review-author-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid #F2E8E2;
+  margin-top: auto;
+}
+.review-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--blush), var(--rose));
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.review-verified {
+  font-size: 11px;
+  color: #1E8E4A;
+  font-weight: 600;
+}
+.star-picker {
+  display: flex;
+  gap: 6px;
+  margin: 6px 0 12px;
+}
+.star-pick-btn {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: #C58B2A;
+  font-size: 20px;
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.star-pick-btn.active {
+  background: #FFF7E6;
+  border-color: #C58B2A;
+}
+@media (max-width: 680px) {
+  .reviews-track .review-card { flex: 0 0 285px; }
 }

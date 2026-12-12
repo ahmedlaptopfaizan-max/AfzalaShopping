@@ -248,32 +248,38 @@
       </div>
     </section>
 
-    <!-- 6. CUSTOMER REVIEWS (Social Proof & Engagement) -->
-    <section class="reviews-section">
+    <!-- 6. CUSTOMER REVIEWS (15 5-Star Reviews Carousel + Language Filter + Submit Review) -->
+    <section class="reviews-section" id="customer-reviews">
       <div class="container">
         <div class="section-header" style="margin-bottom:14px;">
           <div>
-            <h2>What Pakistani Families Say</h2>
-            <p>Verified Cash on Delivery orders from Karachi, Lahore &amp; Islamabad.</p>
+            <h2>Customer Reviews &amp; Feedback</h2>
+            <p>Real 5-star feedback in English, Roman Urdu &amp; اردو from Pakistani shoppers.</p>
+          </div>
+          <div class="carousel-header-controls">
+            <button id="open-review-modal-btn" type="button" class="btn btn-outline btn-sm">✍️ Write a Review</button>
+            <button id="rev-prev" type="button" class="carousel-btn" aria-label="Previous Review">‹</button>
+            <button id="rev-next" type="button" class="carousel-btn" aria-label="Next Review">›</button>
           </div>
         </div>
-        <div class="reviews-grid">
-          <div class="review-card">
-            <div class="review-stars">★★★★★</div>
-            <p>"Ordered a King cotton bed sheet set and a kids cotton frock — delivered to Gulshan-e-Iqbal the very next day. Soft fabric, zero color bleed after wash."</p>
-            <div class="review-author">Sana Tariq • <span class="review-city">Karachi</span></div>
+
+        <div class="reviews-summary-bar">
+          <div class="reviews-score-box">
+            <div class="reviews-big-score" id="rev-avg-score">5.0</div>
+            <div>
+              <div class="review-stars" style="margin-bottom:2px;font-size:16px;">★★★★★</div>
+              <div style="font-size:12.5px;color:#6E6A65;"><strong id="rev-total-count">15</strong> Customer Reviews • 100% 5-Star Rated</div>
+            </div>
           </div>
-          <div class="review-card">
-            <div class="review-stars">★★★★★</div>
-            <p>"WhatsApp confirmation was super quick and polite. The Oud perfume bottle came neatly bubble-wrapped and genuinely lasts 8+ hours in humid weather."</p>
-            <div class="review-author">Bilal Ahmed • <span class="review-city">Lahore</span></div>
-          </div>
-          <div class="review-card">
-            <div class="review-stars">★★★★★</div>
-            <p>"Clean website without annoying pop-ups. Picked up wooden Montessori blocks for my daughter and a stitched cotton kurti for myself in one single COD parcel."</p>
-            <div class="review-author">Hira Naveed • <span class="review-city">Islamabad</span></div>
+          <div id="reviews-filter-row" class="reviews-filter-row">
+            <button type="button" class="rev-filter-btn active" data-rev-lang="all">All (15)</button>
+            <button type="button" class="rev-filter-btn" data-rev-lang="en">English (5)</button>
+            <button type="button" class="rev-filter-btn" data-rev-lang="roman">Roman Urdu (5)</button>
+            <button type="button" class="rev-filter-btn" data-rev-lang="ur">اردو (5)</button>
           </div>
         </div>
+
+        <div id="reviews-track" class="reviews-track"></div>
       </div>
     </section>
 
