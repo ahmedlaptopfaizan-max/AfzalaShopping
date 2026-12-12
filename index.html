@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Afzala Shopping Pakistan — Ladies, Kids, Gents, Bed Sheets, Perfumes & Toys | COD</title>
-  <meta name="description" content="Shop Ladies suits, Kids dresses, Gents wear, Cotton Bed Sheets, Long-Lasting Perfumes, and Kids Toys online at Afzala Shopping. Fast Cash on Delivery in Karachi & all Pakistan." />
+  <title>Afzala Shopping Pakistan — Ladies, Kids, Gents, Bed Sheets, Perfumes &amp; Toys | COD</title>
+  <meta name="description" content="Shop Ladies suits, Kids dresses, Gents wear, Cotton Bed Sheets, Long-Lasting Perfumes, and Kids Toys online at Afzala Shopping. Fast Cash on Delivery in Karachi &amp; all Pakistan." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://afzalashopping.vercel.app/" />
   <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Afzala Shopping Pakistan — Ladies, Kids, Gents, Bed Sheets, Perfumes & Toys | COD" />
-  <meta property="og:description" content="Shop Ladies suits, Kids dresses, Gents wear, Cotton Bed Sheets, Long-Lasting Perfumes, and Kids Toys online at Afzala Shopping. Fast Cash on Delivery in Karachi & all Pakistan." />
+  <meta property="og:title" content="Afzala Shopping Pakistan — Ladies, Kids, Gents, Bed Sheets, Perfumes &amp; Toys | COD" />
+  <meta property="og:description" content="Shop Ladies suits, Kids dresses, Gents wear, Cotton Bed Sheets, Long-Lasting Perfumes, and Kids Toys online at Afzala Shopping. Fast Cash on Delivery in Karachi &amp; all Pakistan." />
   <meta property="og:url" content="https://afzalashopping.vercel.app/" />
   <meta property="og:site_name" content="Afzala Shopping" />
   <link rel="stylesheet" href="/assets/css/styles.css" />
@@ -44,15 +44,18 @@
       </a>
       <nav class="main-nav" aria-label="Main Categories">
         <a href="/" class="active">Home</a>
-        <a href="/ladies-dresses" class="">Ladies</a>
-        <a href="/kids-dresses" class="">Kids</a>
-        <a href="/gents-wear" class="">Gents</a>
-        <a href="/bed-sheets" class="">Bed Sheets</a>
-        <a href="/perfumes" class="">Perfumes</a>
-        <a href="/kids-toys" class="">Kids Toys</a>
-        <a href="/blog" class="">Guides</a>
+        <a href="/ladies-dresses">Ladies</a>
+        <a href="/kids-dresses">Kids</a>
+        <a href="/gents-wear">Gents</a>
+        <a href="/bed-sheets">Bed Sheets</a>
+        <a href="/perfumes">Perfumes</a>
+        <a href="/kids-toys">Kids Toys</a>
+        <a href="/blog">Guides</a>
       </nav>
       <div class="header-actions">
+        <button type="button" class="icon-btn" data-open-wishlist aria-label="Saved Items" title="Saved Wishlist">
+          ♡ <span class="cart-badge" style="background:#3D433A;" data-wish-count>0</span>
+        </button>
         <a href="https://wa.me/923238798058" data-wa-support target="_blank" rel="noopener" class="icon-btn" title="WhatsApp Support">
           💬
         </a>
@@ -63,154 +66,254 @@
     </div>
     <nav class="mobile-cat-strip" aria-label="Mobile Categories">
       <a href="/" class="active">Home</a>
-      <a href="/ladies-dresses" class="">Ladies</a>
-      <a href="/kids-dresses" class="">Kids</a>
-      <a href="/gents-wear" class="">Gents</a>
-      <a href="/bed-sheets" class="">Bed Sheets</a>
-      <a href="/perfumes" class="">Perfumes</a>
-      <a href="/kids-toys" class="">Kids Toys</a>
-      <a href="/blog" class="">Guides</a>
+      <a href="/ladies-dresses">Ladies</a>
+      <a href="/kids-dresses">Kids</a>
+      <a href="/gents-wear">Gents</a>
+      <a href="/bed-sheets">Bed Sheets</a>
+      <a href="/perfumes">Perfumes</a>
+      <a href="/kids-toys">Kids Toys</a>
+      <a href="/blog">Guides</a>
     </nav>
   </header>
 
   <main>
-    
-<section class="hero">
-  <div class="container hero-grid">
-    <div>
-      <span class="hero-badge">Modern Pastel Elegance • Karachi &amp; All Pakistan COD</span>
-      <h1>Fashion, Home &amp; Family Essentials — Curated with Care</h1>
-      <p>Welcome to <strong>Afzala Shopping</strong>. Explore breathable Ladies suits, Kids dresses, Gents wear, pure cotton Bed Sheets, long-lasting Perfumes, and safe Kids Toys — delivered straight to your doorstep with Cash on Delivery.</p>
-      <div class="hero-cta-row">
-        <a href="/ladies-dresses" class="btn btn-primary">Shop Ladies Collection</a>
-        <a href="/bed-sheets" class="btn btn-outline">Bed Sheets</a>
-        <a href="/perfumes" class="btn btn-outline">Perfumes</a>
-        <a href="/kids-toys" class="btn btn-outline">Kids Toys</a>
+    <!-- 1. LIVE AUTO-SLIDING FIREBASE PRODUCT SHOWCASE HERO -->
+    <section class="hero-slider-section" aria-label="Featured Live Products Showcase">
+      <div class="container">
+        <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Afzala Shopping Pakistan — Ladies, Kids, Gents Dresses, Cotton Bed Sheets, Perfumes &amp; Kids Toys</h1>
+        <div id="hero-slider-shell" class="hero-slider-shell">
+          <button id="hero-prev-btn" type="button" class="slider-nav-btn prev" aria-label="Previous Product">‹</button>
+          <button id="hero-next-btn" type="button" class="slider-nav-btn next" aria-label="Next Product">›</button>
+
+          <div id="hero-slides-track" class="hero-slides-track">
+            <!-- Populated automatically with live Firebase products -->
+            <div class="hero-slide active">
+              <div class="hero-slide-content">
+                <span class="hero-slide-eyebrow">✨ Afzala Shopping • Karachi COD</span>
+                <h2 class="hero-slide-title">Loading Fresh Arrivals...</h2>
+                <p class="hero-slide-desc">Curated Ladies suits, Kids dresses, Gents wear, Cotton Bed Sheets, Perfumes &amp; Kids Toys delivered across Pakistan.</p>
+                <div class="hero-slide-actions">
+                  <a href="/ladies-dresses" class="btn btn-primary">Explore Collection</a>
+                </div>
+              </div>
+              <div class="hero-slide-visual">
+                <img src="/assets/images/ladies-1.svg" alt="Afzala Shopping Collection" />
+              </div>
+            </div>
+          </div>
+
+          <div class="slider-footer-bar">
+            <div id="hero-slider-thumbs" class="slider-thumbs"></div>
+            <div style="font-size:12px;font-weight:700;color:#9C5E58;white-space:nowrap;">
+              Live Showcase • <span id="hero-slide-counter">1 / 1</span>
+            </div>
+          </div>
+          <div class="slider-progress-track">
+            <div id="hero-progress-fill" class="slider-progress-fill"></div>
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <div class="cat-showcase">
-      <a href="/ladies-dresses" class="cat-tile">
-        <img src="/assets/images/ladies-1.svg" alt="Ladies Dresses Pakistan" />
-        <strong>Ladies</strong><span>Lawn &amp; Pret</span>
-      </a>
-      <a href="/kids-dresses" class="cat-tile">
-        <img src="/assets/images/kids-1.svg" alt="Kids Dresses Karachi" />
-        <strong>Kids Wear</strong><span>Girls &amp; Boys</span>
-      </a>
-      <a href="/gents-wear" class="cat-tile">
-        <img src="/assets/images/gents-1.svg" alt="Gents Wear Pakistan" />
-        <strong>Gents</strong><span>Kurta &amp; Suits</span>
-      </a>
-      <a href="/bed-sheets" class="cat-tile">
-        <img src="/assets/images/bedsheet-1.svg" alt="Cotton Bed Sheets Karachi" />
-        <strong>Bed Sheets</strong><span>King &amp; Queen</span>
-      </a>
-      <a href="/perfumes" class="cat-tile">
-        <img src="/assets/images/perfume-1.svg" alt="Long Lasting Perfumes Pakistan" />
-        <strong>Perfumes</strong><span>EDP &amp; Attar</span>
-      </a>
-      <a href="/kids-toys" class="cat-tile">
-        <img src="/assets/images/toys-1.svg" alt="Kids Toys Online Pakistan" />
-        <strong>Kids Toys</strong><span>Learn &amp; Play</span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<section class="trust-strip">
-  <div class="container trust-grid">
-    <div class="trust-item"><div class="trust-icon">🚚</div><div><strong>Karachi 1–2 Day COD</strong><span>Pay cash at your doorstep</span></div></div>
-    <div class="trust-item"><div class="trust-icon">🇵🇰</div><div><strong>150+ Pakistani Cities</strong><span>Tracked nationwide courier</span></div></div>
-    <div class="trust-item"><div class="trust-icon">✨</div><div><strong>6 Family Categories</strong><span>Fashion, Home, Scents &amp; Toys</span></div></div>
-    <div class="trust-item"><div class="trust-icon">💬</div><div><strong>Direct WhatsApp Care</strong><span>+92 323 8798058 (PKT)</span></div></div>
-  </div>
-</section>
-
-<section class="catalog-section">
-  <div class="container">
-    <div class="section-header">
-      <div>
-        <h2>Featured Arrivals</h2>
-        <p id="catalog-count">Loading fresh arrivals...</p>
+    <!-- 2. TRUST STRIP -->
+    <section class="trust-strip">
+      <div class="container trust-grid">
+        <div class="trust-item"><div class="trust-icon">🚚</div><div><strong>Karachi 1–2 Day COD</strong><span>Pay cash at your doorstep</span></div></div>
+        <div class="trust-item"><div class="trust-icon">🇵🇰</div><div><strong>150+ Pakistani Cities</strong><span>Tracked nationwide courier</span></div></div>
+        <div class="trust-item"><div class="trust-icon">🔄</div><div><strong>7-Day Easy Exchange</strong><span>Shop with peace of mind</span></div></div>
+        <div class="trust-item"><div class="trust-icon">💬</div><div><strong>WhatsApp Support</strong><span>+92 323 8798058 (PKT)</span></div></div>
       </div>
-      <div style="display:flex;gap:7px;flex-wrap:wrap;">
-        <a href="/ladies-dresses" class="pill-btn">Ladies →</a>
-        <a href="/kids-dresses" class="pill-btn">Kids →</a>
-        <a href="/gents-wear" class="pill-btn">Gents →</a>
-        <a href="/bed-sheets" class="pill-btn">Bed Sheets →</a>
-        <a href="/perfumes" class="pill-btn">Perfumes →</a>
-        <a href="/kids-toys" class="pill-btn">Toys →</a>
+    </section>
+
+    <!-- 3. SIX LIVE-PHOTO CATEGORY VISUAL CARDS -->
+    <section class="cat-strip-section">
+      <div class="container">
+        <div class="section-header" style="margin-bottom:14px;">
+          <div>
+            <h2>Shop by Category</h2>
+            <p>Dedicated collections curated for Pakistani homes &amp; wardrobes.</p>
+          </div>
+        </div>
+        <div class="cat-strip-grid">
+          <a href="/ladies-dresses" class="cat-visual-card" data-live-cat="Ladies">
+            <div class="cat-visual-thumb">
+              <img src="/assets/images/ladies-1.svg" alt="Ladies Dresses Pakistan" />
+              <span class="cat-count-pill" data-live-cat-count>Explore</span>
+            </div>
+            <strong>Ladies</strong><span>Lawn &amp; Pret</span>
+          </a>
+          <a href="/kids-dresses" class="cat-visual-card" data-live-cat="Kids">
+            <div class="cat-visual-thumb">
+              <img src="/assets/images/kids-1.svg" alt="Kids Dresses Karachi" />
+              <span class="cat-count-pill" data-live-cat-count>Explore</span>
+            </div>
+            <strong>Kids Wear</strong><span>Girls &amp; Boys</span>
+          </a>
+          <a href="/gents-wear" class="cat-visual-card" data-live-cat="Gents">
+            <div class="cat-visual-thumb">
+              <img src="/assets/images/gents-1.svg" alt="Gents Wear Pakistan" />
+              <span class="cat-count-pill" data-live-cat-count>Explore</span>
+            </div>
+            <strong>Gents</strong><span>Kurta &amp; Suits</span>
+          </a>
+          <a href="/bed-sheets" class="cat-visual-card" data-live-cat="Bed Sheets">
+            <div class="cat-visual-thumb">
+              <img src="/assets/images/bedsheet-1.svg" alt="Cotton Bed Sheets Karachi" />
+              <span class="cat-count-pill" data-live-cat-count>Explore</span>
+            </div>
+            <strong>Bed Sheets</strong><span>King &amp; Queen</span>
+          </a>
+          <a href="/perfumes" class="cat-visual-card" data-live-cat="Perfumes">
+            <div class="cat-visual-thumb">
+              <img src="/assets/images/perfume-1.svg" alt="Long Lasting Perfumes Pakistan" />
+              <span class="cat-count-pill" data-live-cat-count>Explore</span>
+            </div>
+            <strong>Perfumes</strong><span>EDP &amp; Attar</span>
+          </a>
+          <a href="/kids-toys" class="cat-visual-card" data-live-cat="Kids Toys">
+            <div class="cat-visual-thumb">
+              <img src="/assets/images/toys-1.svg" alt="Kids Toys Online Pakistan" />
+              <span class="cat-count-pill" data-live-cat-count>Explore</span>
+            </div>
+            <strong>Kids Toys</strong><span>Learn &amp; Play</span>
+          </a>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <div class="filter-bar">
-      <input id="catalog-search" class="search-input" type="search" placeholder="Search lawn suits, kids frocks, king bed sheets, oud perfumes, toys..." />
-      <select id="filter-size" class="filter-select" aria-label="Filter by Size or Option">
-        <option value="All">All Sizes / Options</option>
-        <option value="Unstitched">Unstitched</option>
-        <option value="S">S</option>
-        <option value="M">M</option>
-        <option value="L">L</option>
-        <option value="XL">XL</option>
-        <option value="2-3Y">Kids 2-3Y</option>
-        <option value="4-5Y">Kids 4-5Y</option>
-        <option value="6-7Y">Kids 6-7Y</option>
-        <option value="King Size">King Size</option>
-        <option value="Queen Size">Queen Size</option>
-        <option value="100ml">100ml</option>
-        <option value="12ml Attar">12ml Attar</option>
-        <option value="3-6 Years">Toys 3-6 Years</option>
-      </select>
-      <select id="filter-sort" class="filter-select" aria-label="Sort Products">
-        <option value="featured">Featured First</option>
-        <option value="price-asc">Price: Low to High</option>
-        <option value="price-desc">Price: High to Low</option>
-      </select>
-    </div>
+    <!-- 4. TRENDING AUTO-GLIDE HORIZONTAL PRODUCT CAROUSEL -->
+    <section class="trending-section">
+      <div class="container">
+        <div class="section-header" style="margin-bottom:12px;">
+          <div>
+            <h2>Trending Now in Karachi &amp; Pakistan</h2>
+            <p>Swipe or click arrows to browse our latest uploaded products.</p>
+          </div>
+          <div class="carousel-header-controls">
+            <button id="trend-prev" type="button" class="carousel-btn" aria-label="Scroll Left">‹</button>
+            <button id="trend-next" type="button" class="carousel-btn" aria-label="Scroll Right">›</button>
+          </div>
+        </div>
+        <div id="trending-track" class="trending-track"></div>
+      </div>
+    </section>
 
-    <div id="subcat-pills" class="subcat-pills"></div>
-    <div id="product-grid" class="product-grid" data-category="All"></div>
-  </div>
-</section>
+    <!-- 5. INTERACTIVE FULL CATALOG WITH INSTANT CATEGORY TABS -->
+    <section class="catalog-section" style="padding-top:24px;">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Explore All Products</h2>
+            <p id="catalog-count">Loading arrivals...</p>
+          </div>
+        </div>
 
-<section class="container">
-  <div class="section-header">
-    <div>
-      <h2>Pakistan Lifestyle &amp; Buying Guides</h2>
-      <p>Honest guides on Pakistani fabrics, cotton bed sheets, long-lasting scents, and safe kids toys.</p>
-    </div>
-    <a href="/blog" class="btn btn-outline btn-sm">Explore All 6 Guides →</a>
-  </div>
-  <div class="blog-grid">
-    <article class="blog-card">
-      <span class="blog-tag">Home &amp; Bedding</span>
-      <h3><a href="/blog/pakistan-bed-sheets-cotton-size-thread-count-guide">Pakistani Cotton Bed Sheets Guide: King vs Queen Sizes &amp; Thread Count</a></h3>
-      <p>Learn exact mattress sizes in Pakistan and how to spot cool, lint-free 100% cotton sheets built for Karachi summers.</p>
-      <a href="/blog/pakistan-bed-sheets-cotton-size-thread-count-guide" class="blog-read-more">Read Guide →</a>
-    </article>
-    <article class="blog-card">
-      <span class="blog-tag">Fragrance Guide</span>
-      <h3><a href="/blog/long-lasting-perfumes-attar-guide-pakistan-summer">How to Choose Long-Lasting Perfumes &amp; Attar for Pakistan’s Warm Weather</a></h3>
-      <p>EDP vs Attar oil explained, best fragrance notes that survive heat, and pulse-point tips for 8+ hours projection.</p>
-      <a href="/blog/long-lasting-perfumes-attar-guide-pakistan-summer" class="blog-read-more">Read Guide →</a>
-    </article>
-    <article class="blog-card">
-      <span class="blog-tag">Parents &amp; Kids</span>
-      <h3><a href="/blog/safe-educational-kids-toys-buying-guide-pakistan">Safe &amp; Screen-Free Kids Toys Buying Guide by Age (1 to 10 Years)</a></h3>
-      <p>What safety markings, BPA-free materials, and Montessori toys to pick for toddlers and growing kids in Pakistan.</p>
-      <a href="/blog/safe-educational-kids-toys-buying-guide-pakistan" class="blog-read-more">Read Guide →</a>
-    </article>
-  </div>
+        <div id="home-cat-tabs" class="home-cat-tabs">
+          <button type="button" class="home-tab-btn active" data-home-cat="All">All Items</button>
+          <button type="button" class="home-tab-btn" data-home-cat="Ladies">Ladies</button>
+          <button type="button" class="home-tab-btn" data-home-cat="Kids">Kids</button>
+          <button type="button" class="home-tab-btn" data-home-cat="Gents">Gents</button>
+          <button type="button" class="home-tab-btn" data-home-cat="Bed Sheets">Bed Sheets</button>
+          <button type="button" class="home-tab-btn" data-home-cat="Perfumes">Perfumes</button>
+          <button type="button" class="home-tab-btn" data-home-cat="Kids Toys">Kids Toys</button>
+        </div>
 
-  <div class="seo-content-box">
-    <h2>Afzala Shopping — Trusted Online Family Store in Karachi &amp; Pakistan</h2>
-    <p><strong>Afzala Shopping</strong> brings everyday elegance and household convenience together in one calm, easy-to-browse Pakistani online store. Whether you are refreshing your seasonal wardrobe with <strong>Ladies embroidered lawn suits</strong>, picking soft <strong>Kids cotton dresses</strong> or <strong>Gents shalwar kameez</strong>, upgrading your bedroom with breathable <strong>Pakistani cotton bed sheets</strong>, choosing a signature <strong>long-lasting perfume or attar</strong>, or gifting <strong>educational kids toys</strong>, every item ships with transparent PKR pricing and Cash on Delivery (COD).</p>
-    <h3>Fast Cash on Delivery in Karachi &amp; Nationwide</h3>
-    <p>Orders across Karachi (DHA, Clifton, Gulshan-e-Iqbal, PECHS, North Nazimabad, Malir, Bahadurabad, and Korangi) are dispatched promptly with 1–2 working day delivery. Customers in Lahore, Islamabad, Rawalpindi, Hyderabad, Multan, Faisalabad, Peshawar, and Quetta receive tracked COD parcels within 3–5 working days.</p>
-  </div>
-</section>
+        <div class="filter-bar">
+          <input id="catalog-search" class="search-input" type="search" placeholder="Search lawn suits, kids frocks, king bed sheets, oud perfumes, toys..." />
+          <select id="filter-size" class="filter-select" aria-label="Filter by Size or Option">
+            <option value="All">All Sizes / Options</option>
+            <option value="Unstitched">Unstitched</option>
+            <option value="S">S</option>
+            <option value="M">M</option>
+            <option value="L">L</option>
+            <option value="XL">XL</option>
+            <option value="2-3Y">Kids 2-3Y</option>
+            <option value="4-5Y">Kids 4-5Y</option>
+            <option value="6-7Y">Kids 6-7Y</option>
+            <option value="King Size">King Size</option>
+            <option value="Queen Size">Queen Size</option>
+            <option value="100ml">100ml</option>
+            <option value="12ml Attar">12ml Attar</option>
+            <option value="3-6 Years">Toys 3-6 Years</option>
+          </select>
+          <select id="filter-sort" class="filter-select" aria-label="Sort Products">
+            <option value="featured">Featured First</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+        </div>
 
+        <div id="subcat-pills" class="subcat-pills"></div>
+        <div id="product-grid" class="product-grid" data-category="All"></div>
+      </div>
+    </section>
+
+    <!-- 6. CUSTOMER REVIEWS (Social Proof & Engagement) -->
+    <section class="reviews-section">
+      <div class="container">
+        <div class="section-header" style="margin-bottom:14px;">
+          <div>
+            <h2>What Pakistani Families Say</h2>
+            <p>Verified Cash on Delivery orders from Karachi, Lahore &amp; Islamabad.</p>
+          </div>
+        </div>
+        <div class="reviews-grid">
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p>"Ordered a King cotton bed sheet set and a kids cotton frock — delivered to Gulshan-e-Iqbal the very next day. Soft fabric, zero color bleed after wash."</p>
+            <div class="review-author">Sana Tariq • <span class="review-city">Karachi</span></div>
+          </div>
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p>"WhatsApp confirmation was super quick and polite. The Oud perfume bottle came neatly bubble-wrapped and genuinely lasts 8+ hours in humid weather."</p>
+            <div class="review-author">Bilal Ahmed • <span class="review-city">Lahore</span></div>
+          </div>
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p>"Clean website without annoying pop-ups. Picked up wooden Montessori blocks for my daughter and a stitched cotton kurti for myself in one single COD parcel."</p>
+            <div class="review-author">Hira Naveed • <span class="review-city">Islamabad</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. BUYING GUIDES & SEO SECTION (AdSense Value Content) -->
+    <section class="container">
+      <div class="section-header">
+        <div>
+          <h2>Pakistan Lifestyle &amp; Buying Guides</h2>
+          <p>Honest guides on Pakistani fabrics, cotton bed sheets, long-lasting scents, and safe kids toys.</p>
+        </div>
+        <a href="/blog" class="btn btn-outline btn-sm">Explore All 6 Guides →</a>
+      </div>
+      <div class="blog-grid">
+        <article class="blog-card">
+          <span class="blog-tag">Home &amp; Bedding</span>
+          <h3><a href="/blog/pakistan-bed-sheets-cotton-size-thread-count-guide">Pakistani Cotton Bed Sheets Guide: King vs Queen Sizes &amp; Thread Count</a></h3>
+          <p>Learn exact mattress sizes in Pakistan and how to spot cool, lint-free 100% cotton sheets built for Karachi summers.</p>
+          <a href="/blog/pakistan-bed-sheets-cotton-size-thread-count-guide" class="blog-read-more">Read Guide →</a>
+        </article>
+        <article class="blog-card">
+          <span class="blog-tag">Fragrance Guide</span>
+          <h3><a href="/blog/long-lasting-perfumes-attar-guide-pakistan-summer">How to Choose Long-Lasting Perfumes &amp; Attar for Pakistan’s Warm Weather</a></h3>
+          <p>EDP vs Attar oil explained, best fragrance notes that survive heat, and pulse-point tips for 8+ hours projection.</p>
+          <a href="/blog/long-lasting-perfumes-attar-guide-pakistan-summer" class="blog-read-more">Read Guide →</a>
+        </article>
+        <article class="blog-card">
+          <span class="blog-tag">Parents &amp; Kids</span>
+          <h3><a href="/blog/safe-educational-kids-toys-buying-guide-pakistan">Safe &amp; Screen-Free Kids Toys Buying Guide by Age (1 to 10 Years)</a></h3>
+          <p>What safety markings, BPA-free materials, and Montessori toys to pick for toddlers and growing kids in Pakistan.</p>
+          <a href="/blog/safe-educational-kids-toys-buying-guide-pakistan" class="blog-read-more">Read Guide →</a>
+        </article>
+      </div>
+
+      <div class="seo-content-box">
+        <h2>Afzala Shopping — Trusted Online Family Store in Karachi &amp; Pakistan</h2>
+        <p><strong>Afzala Shopping</strong> brings everyday elegance and household convenience together in one calm, easy-to-browse Pakistani online store. Whether you are refreshing your seasonal wardrobe with <strong>Ladies embroidered lawn suits</strong>, picking soft <strong>Kids cotton dresses</strong> or <strong>Gents shalwar kameez</strong>, upgrading your bedroom with breathable <strong>Pakistani cotton bed sheets</strong>, choosing a signature <strong>long-lasting perfume or attar</strong>, or gifting <strong>educational kids toys</strong>, every item ships with transparent PKR pricing and Cash on Delivery (COD).</p>
+        <h3>Fast Cash on Delivery in Karachi &amp; Nationwide</h3>
+        <p>Orders across Karachi (DHA, Clifton, Gulshan-e-Iqbal, PECHS, North Nazimabad, Malir, Bahadurabad, and Korangi) are dispatched promptly with 1–2 working day delivery. Customers in Lahore, Islamabad, Rawalpindi, Hyderabad, Multan, Faisalabad, Peshawar, and Quetta receive tracked COD parcels within 3–5 working days.</p>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
