@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Afzala Shopping — Admin Portal</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <style>
+    body { background: #FAF5F0; }
+    .admin-wrap { max-width: 1180px; margin: 0 auto; padding: 20px 16px 60px; }
+    .admin-top {
+      background: #3D433A; color: #FAF5F0; padding: 15px 20px; border-radius: 12px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      margin-bottom: 18px;
+    }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px;
+      border-radius: 999px; font-size: 12px; font-weight: 600;
+    }
+    .status-ok { background: #1E6B47; color: #E6F8EE; }
+    .status-warn { background: #9C5E58; color: #FAF5F0; }
+    .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+    .stat-card { background: #FFFFFF; border: 1px solid #E8DCD5; border-radius: 12px; padding: 16px; }
+    .stat-card span { font-size: 12px; color: #6E6A65; font-weight: 600; }
+    .stat-card strong { display: block; font-size: 24px; margin-top: 4px; color: #3D433A; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tab-btn {
+      padding: 9px 16px; border-radius: 8px; border: 1px solid #D9C6BE;
+      background: #FFFFFF; font-weight: 600; font-size: 13px; cursor: pointer; color: #3D433A;
+    }
+    .tab-btn.active { background: #9C5E58; color: #FFFFFF; border-color: #9C5E58; }
+    .panel-card { background: #FFFFFF; border: 1px solid #E8DCD5; border-radius: 12px; padding: 22px; margin-bottom: 18px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .size-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .size-chip {
+      padding: 6px 11px; border: 1px solid #D9C6BE; border-radius: 8px;
+      font-size: 12.5px; font-weight: 600; cursor: pointer; background: #FAF5F0; color: #3D433A;
+    }
+    .size-chip.selected { background: #9C5E58; color: #FFFFFF; border-color: #9C5E58; }
+    .img-preview-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+    .img-thumb-box { position: relative; width: 78px; height: 96px; border-radius: 8px; overflow: hidden; border: 1px solid #D9C6BE; }
+    .img-thumb-box img { width: 100%; height: 100%; object-fit: cover; }
+    .img-thumb-box button {
+      position: absolute; top: 3px; right: 3px; background: #B91C1C; color: #fff;
+      border: none; border-radius: 50%; width: 20px; height: 20px; font-size: 11px; cursor: pointer;
+    }
+    .admin-row {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+      padding: 12px 0; border-bottom: 1px solid #F2E8E2;
+    }
+    .admin-row img { width: 54px; height: 68px; object-fit: cover; border-radius: 6px; border: 1px solid #E8DCD5; }
+    .login-gate {
+      max-width: 390px; margin: 96px auto; background: #FFFFFF; padding: 30px;
+      border-radius: 14px; border: 1px solid #E8DCD5; box-shadow: 0 14px 36px rgba(156, 94, 88, 0.12); text-align: center;
+    }
+    @media (max-width: 760px) {
+      .stat-grid { grid-template-columns: repeat(2, 1fr); }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div id="login-gate" class="login-gate">
+    <h2 style="margin:0 0 8px;">Afzala Shopping</h2>
+    <p style="font-size:13.5px;color:#6E6A65;margin:0 0 20px;">Authorized Admin Access</p>
+    <input id="pass-input" type="password" class="form-control" autocomplete="current-password" placeholder="Enter Password" style="text-align:center;font-size:16px;margin-bottom:12px;" />
+    <button id="pass-submit" class="btn btn-primary btn-block" type="button">Sign In</button>
+    <p style="margin-top:16px;font-size:13px;"><a href="/" style="text-decoration:underline;color:#9C5E58;">← Return to Storefront</a></p>
+  </div>
+
+  <div id="admin-app" class="admin-wrap" style="display:none;">
+    <div class="admin-top">
+      <div>
+        <strong style="font-family:'Cinzel',serif;font-size:20px;letter-spacing:1px;">Afzala Shopping Admin</strong>
+        <span id="fb-status" class="status-pill status-warn" style="margin-left:10px;">Connecting Firebase...</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a href="/" class="btn btn-outline btn-sm">View Store</a>
+        <button id="logout-btn" class="btn btn-sm" style="background:#9C5E58;color:#fff;">Lock Portal</button>
+      </div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-card"><span>Live Products</span><strong id="stat-products">0</strong></div>
+      <div class="stat-card"><span>Pending COD Orders</span><strong id="stat-pending">0</strong></div>
+      <div class="stat-card"><span>Total Orders Revenue</span><strong id="stat-revenue">Rs. 0</strong></div>
+      <div class="stat-card"><span>Customer Inquiries</span><strong id="stat-inquiries">0</strong></div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="add-product">+ Add / Edit Product</button>
+      <button class="tab-btn" data-tab="manage-products">Manage Products</button>
+      <button class="tab-btn" data-tab="orders">COD Orders</button>
+      <button class="tab-btn" data-tab="inquiries">Contact Messages</button>
+      <button class="tab-btn" data-tab="settings">Store &amp; AdSense Settings</button>
+    </div>
+
+    <!-- TAB 1: ADD / EDIT PRODUCT -->
+    <section id="tab-add-product" class="panel-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
+        <h3 id="form-heading" style="margin:0;">Add New Product</h3>
+        <button id="reset-prod-form" type="button" class="btn btn-outline btn-sm">Clear Form</button>
+      </div>
+
+      <form id="product-form">
+        <input type="hidden" id="p-edit-id" />
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="p-name">Product Title (SEO Friendly) *</label>
+            <input id="p-name" class="form-control" required placeholder="e.g. Blush Floral Cotton King Bed Sheet Set" />
+          </div>
+          <div class="form-group">
+            <label for="p-slug">SEO URL Slug (Auto-Generated)</label>
+            <input id="p-slug" class="form-control" placeholder="blush-floral-cotton-king-bed-sheet-set" />
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="form-group">
+            <label for="p-category">Main Category *</label>
+            <select id="p-category" class="form-control" required>
+              <option value="Ladies">Ladies</option>
+              <option value="Kids">Kids</option>
+              <option value="Gents">Gents</option>
+              <option value="Bed Sheets">Bed Sheets</option>
+              <option value="Perfumes">Perfumes</option>
+              <option value="Kids Toys">Kids Toys</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="p-subcat">Sub-Category *</label>
+            <select id="p-subcat" class="form-control" required></select>
+          </div>
+          <div class="form-group">
+            <label for="p-spec">Fabric / Spec / Volume / Age Detail</label>
+            <input id="p-spec" class="form-control" placeholder="e.g. 100% Cotton / 100ml EDP / BPA-Free" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="p-price">Sale Price (PKR) *</label>
+            <input id="p-price" type="number" class="form-control" required min="50" placeholder="e.g. 2650" />
+          </div>
+          <div class="form-group">
+            <label for="p-compare">Old / Compare Price (PKR - Optional)</label>
+            <input id="p-compare" type="number" class="form-control" min="0" placeholder="e.g. 3200 (shows % discount)" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Select Available Sizes / Variants (Auto-matched to Category)</label>
+          <div id="size-chips" class="size-chips"></div>
+          <div style="display:flex;gap:6px;max-width:340px;">
+            <input id="custom-variant-input" class="form-control" placeholder="Add custom option (e.g. 75ml, 3-Piece)" />
+            <button id="add-variant-btn" type="button" class="btn btn-outline btn-sm">Add</button>
+          </div>
+        </div>
+
+        <div class="panel-card" style="background:#FAF5F0;padding:14px;margin-bottom:14px;">
+          <label style="font-weight:700;font-size:13px;display:block;margin-bottom:8px;">Product Pictures (Upload from Phone/PC OR Paste URL — Up to 3 Photos)</label>
+          <div class="grid-2">
+            <div>
+              <input id="p-file-upload" type="file" accept="image/*" multiple class="form-control" />
+              <small style="color:#6E6A65;">Photos auto-compress cleanly for fast SEO loading &amp; Firebase storage.</small>
+            </div>
+            <div style="display:flex;gap:6px;align-items:flex-start;">
+              <input id="p-img-url" type="url" class="form-control" placeholder="Or paste image URL (https://...)" />
+              <button id="add-url-btn" type="button" class="btn btn-outline btn-sm">Add</button>
+            </div>
+          </div>
+          <div id="img-preview-row" class="img-preview-row"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="p-desc">SEO Product Description *</label>
+          <textarea id="p-desc" class="form-control" rows="3" required placeholder="Describe quality, dimensions, fabric, scent notes, or safety features clearly..."></textarea>
+        </div>
+
+        <div style="display:flex;gap:20px;align-items:center;margin-bottom:16px;flex-wrap:wrap;">
+          <label style="display:flex;align-items:center;gap:6px;font-size:14px;cursor:pointer;">
+            <input id="p-instock" type="checkbox" checked /> In Stock
+          </label>
+          <label style="display:flex;align-items:center;gap:6px;font-size:14px;cursor:pointer;">
+            <input id="p-featured" type="checkbox" checked /> Featured on Homepage
+          </label>
+        </div>
+
+        <button id="save-prod-btn" type="submit" class="btn btn-primary">Save Product to Firebase</button>
+      </form>
+    </section>
+
+    <!-- TAB 2: MANAGE PRODUCTS -->
+    <section id="tab-manage-products" class="panel-card" style="display:none;">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+        <h3 style="margin:0;">All Products in Firebase</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <input id="admin-prod-search" class="form-control" style="width:210px;" placeholder="Search products..." />
+          <select id="admin-cat-filter" class="filter-select">
+            <option value="All">All Categories</option>
+            <option value="Ladies">Ladies</option>
+            <option value="Kids">Kids</option>
+            <option value="Gents">Gents</option>
+            <option value="Bed Sheets">Bed Sheets</option>
+            <option value="Perfumes">Perfumes</option>
+            <option value="Kids Toys">Kids Toys</option>
+          </select>
+          <button id="seed-starter-btn" type="button" class="btn btn-outline btn-sm">Upload 12 Starter Items</button>
+        </div>
+      </div>
+      <div id="admin-products-list"></div>
+    </section>
+
+    <!-- TAB 3: COD ORDERS -->
+    <section id="tab-orders" class="panel-card" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
+        <h3 style="margin:0;">Cash on Delivery (COD) Orders</h3>
+        <select id="order-status-filter" class="filter-select">
+          <option value="All">All Statuses</option>
+          <option value="Pending">Pending</option>
+          <option value="Confirmed">Confirmed</option>
+          <option value="Dispatched">Dispatched</option>
+          <option value="Delivered">Delivered</option>
+          <option value="Cancelled">Cancelled</option>
+        </select>
+      </div>
+      <div id="admin-orders-list"></div>
+    </section>
+
+    <!-- TAB 4: INQUIRIES -->
+    <section id="tab-inquiries" class="panel-card" style="display:none;">
+      <h3 style="margin-top:0;">Customer Contact Messages</h3>
+      <div id="admin-inquiries-list"></div>
+    </section>
+
+    <!-- TAB 5: SETTINGS -->
+    <section id="tab-settings" class="panel-card" style="display:none;">
+      <h3 style="margin-top:0;">Store, Delivery, WhatsApp &amp; AdSense Settings</h3>
+      <form id="settings-form">
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="s-wa">WhatsApp Number (with 92, no + or spaces)</label>
+            <input id="s-wa" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label for="s-email">Store Support Email</label>
+            <input id="s-email" class="form-control" />
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="form-group">
+            <label for="s-khi-fee">Karachi COD Fee (PKR)</label>
+            <input id="s-khi-fee" type="number" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label for="s-out-fee">Other Cities COD Fee (PKR)</label>
+            <input id="s-out-fee" type="number" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label for="s-free">Free Shipping Above (PKR)</label>
+            <input id="s-free" type="number" class="form-control" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="s-bar">Top Announcement Bar Text</label>
+          <input id="s-bar" class="form-control" />
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="s-pass">Change Admin Password (Leave blank to keep current)</label>
+            <input id="s-pass" type="password" class="form-control" placeholder="New password (optional)" />
+          </div>
+          <div class="form-group">
+            <label for="s-adsense">Google AdSense Publisher ID (After Approval)</label>
+            <input id="s-adsense" class="form-control" placeholder="ca-pub-XXXXXXXXXXXXXXXX" />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Save Settings to Firebase</button>
+      </form>
+    </section>
+  </div>
+
+  <div id="as-toast" class="toast"></div>
+
+  <script type="module">
+    import {
+      db, collection, doc, getDoc, addDoc, setDoc, updateDoc, deleteDoc,
+      onSnapshot, serverTimestamp, SETTINGS_DOC_ID, DEFAULT_SETTINGS, CATEGORY_MAP, STARTER_PRODUCTS
+    } from "/assets/js/firebase-config.js";
+
+    let settings = { ...DEFAULT_SETTINGS };
+    let products = [];
+    let orders = [];
+    let inquiries = [];
+    let uploadedImages = [];
+    let selectedVariants = [];
+    let customVariants = [];
+
+    const toast = (m) => {
+      const t = document.getElementById("as-toast");
+      t.textContent = m;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2600);
+    };
+    const pkr = (n) => "Rs. " + Number(n || 0).toLocaleString("en-PK");
+    const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+
+    function setFbStatus(ok, label) {
+      const el = document.getElementById("fb-status");
+      if (!el) return;
+      el.className = "status-pill " + (ok ? "status-ok" : "status-warn");
+      el.textContent = ok ? "● Firebase Connected (afzalashopping)" : "⚠ " + (label || "Offline");
+    }
+
+    async function fetchSettings() {
+      try {
+        const snap = await getDoc(doc(db, "settings", SETTINGS_DOC_ID));
+        if (snap.exists()) settings = { ...DEFAULT_SETTINGS, ...snap.data() };
+        setFbStatus(true);
+      } catch (e) {
+        setFbStatus(false, "Check Firestore Rules");
+      }
+      fillSettingsForm();
+    }
+
+    // Admin Sign In (no password hint exposed)
+    document.getElementById("pass-submit").addEventListener("click", unlock);
+    document.getElementById("pass-input").addEventListener("keydown", (e) => { if (e.key === "Enter") unlock(); });
+    function unlock() {
+      const val = document.getElementById("pass-input").value;
+      const expected = String(settings.adminPassword || DEFAULT_SETTINGS.adminPassword);
+      if (val === expected) {
+        document.getElementById("login-gate").style.display = "none";
+        document.getElementById("admin-app").style.display = "block";
+        startLiveListeners();
+      } else {
+        toast("Invalid password.");
+      }
+    }
+    document.getElementById("logout-btn").addEventListener("click", () => {
+      document.getElementById("admin-app").style.display = "none";
+      document.getElementById("login-gate").style.display = "block";
+      document.getElementById("pass-input").value = "";
+    });
+
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        ["add-product", "manage-products", "orders", "inquiries", "settings"].forEach((id) => {
+          document.getElementById("tab-" + id).style.display = btn.dataset.tab === id ? "block" : "none";
+        });
+      });
+    });
+
+    // Category -> Subcategory & Smart Variants
+    function syncCategoryFields(resetSelection = true) {
+      const cat = document.getElementById("p-category").value;
+      const cfg = CATEGORY_MAP[cat] || CATEGORY_MAP.Ladies;
+      const sel = document.getElementById("p-subcat");
+      sel.innerHTML = cfg.subCategories.map((s) => `<option value="${s}">${s}</option>`).join("");
+      if (resetSelection) {
+        selectedVariants = cfg.variants.slice(0, 3);
+        customVariants = [];
+      }
+      renderVariantChips();
+    }
+
+    function renderVariantChips() {
+      const cat = document.getElementById("p-category").value;
+      const cfg = CATEGORY_MAP[cat] || CATEGORY_MAP.Ladies;
+      const pool = [...new Set([...cfg.variants, ...customVariants, ...selectedVariants])];
+      const wrap = document.getElementById("size-chips");
+      wrap.innerHTML = pool
+        .map(
+          (v) => `<button type="button" class="size-chip ${selectedVariants.includes(v) ? "selected" : ""}" data-v="${v}">${v}</button>`
+        )
+        .join("");
+      wrap.querySelectorAll("[data-v]").forEach((b) => {
+        b.addEventListener("click", () => {
+          const v = b.dataset.v;
+          if (selectedVariants.includes(v)) selectedVariants = selectedVariants.filter((x) => x !== v);
+          else selectedVariants.push(v);
+          renderVariantChips();
+        });
+      });
+    }
+
+    document.getElementById("p-category").addEventListener("change", () => syncCategoryFields(true));
+    document.getElementById("add-variant-btn").addEventListener("click", () => {
+      const inp = document.getElementById("custom-variant-input");
+      const val = inp.value.trim();
+      if (!val) return;
+      if (!customVariants.includes(val)) customVariants.push(val);
+      if (!selectedVariants.includes(val)) selectedVariants.push(val);
+      inp.value = "";
+      renderVariantChips();
+    });
+    syncCategoryFields(true);
+
+    document.getElementById("p-name").addEventListener("input", (e) => {
+      if (!document.getElementById("p-edit-id").value) {
+        document.getElementById("p-slug").value = slugify(e.target.value);
+      }
+    });
+
+    function compressImage(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 720;
+            const scale = Math.min(1, maxW / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", 0.78));
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderImgPreviews() {
+      const row = document.getElementById("img-preview-row");
+      row.innerHTML = uploadedImages
+        .map(
+          (src, i) => `
+          <div class="img-thumb-box">
+            <img src="${src}" alt="Preview ${i + 1}" />
+            <button type="button" data-rm-img="${i}">×</button>
+          </div>`
+        )
+        .join("");
+      row.querySelectorAll("[data-rm-img]").forEach((b) =>
+        b.addEventListener("click", () => {
+          uploadedImages.splice(Number(b.dataset.rmImg), 1);
+          renderImgPreviews();
+        })
+      );
+    }
+
+    document.getElementById("p-file-upload").addEventListener("change", async (e) => {
+      for (const file of Array.from(e.target.files)) {
+        if (uploadedImages.length >= 3) { toast("Max 3 photos per product."); break; }
+        const dataUrl = await compressImage(file);
+        uploadedImages.push(dataUrl);
+      }
+      e.target.value = "";
+      renderImgPreviews();
+    });
+
+    document.getElementById("add-url-btn").addEventListener("click", () => {
+      const inp = document.getElementById("p-img-url");
+      const url = inp.value.trim();
+      if (!url) return;
+      if (uploadedImages.length >= 3) return toast("Max 3 photos per product.");
+      uploadedImages.push(url);
+      inp.value = "";
+      renderImgPreviews();
+    });
+
+    function resetProductForm() {
+      document.getElementById("product-form").reset();
+      document.getElementById("p-edit-id").value = "";
+      document.getElementById("form-heading").textContent = "Add New Product";
+      uploadedImages = [];
+      syncCategoryFields(true);
+      renderImgPreviews();
+    }
+    document.getElementById("reset-prod-form").addEventListener("click", resetProductForm);
+
+    document.getElementById("product-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("save-prod-btn");
+      btn.disabled = true;
+      btn.textContent = "Saving...";
+
+      const name = document.getElementById("p-name").value.trim();
+      const payload = {
+        name,
+        slug: slugify(document.getElementById("p-slug").value.trim() || name),
+        category: document.getElementById("p-category").value,
+        subCategory: document.getElementById("p-subcat").value,
+        spec: document.getElementById("p-spec").value.trim(),
+        price: Number(document.getElementById("p-price").value),
+        comparePrice: Number(document.getElementById("p-compare").value) || 0,
+        sizes: selectedVariants.length ? selectedVariants : ["Standard"],
+        image: uploadedImages[0] || "/assets/images/ladies-1.svg",
+        gallery: uploadedImages.length ? uploadedImages : ["/assets/images/ladies-1.svg"],
+        description: document.getElementById("p-desc").value.trim(),
+        inStock: document.getElementById("p-instock").checked,
+        featured: document.getElementById("p-featured").checked,
+        updatedAt: Date.now()
+      };
+
+      const editId = document.getElementById("p-edit-id").value;
+      try {
+        if (editId) {
+          await updateDoc(doc(db, "products", editId), payload);
+          toast("Product updated!");
+        } else {
+          await addDoc(collection(db, "products"), { ...payload, createdAt: Date.now(), serverTime: serverTimestamp() });
+          toast("New product published!");
+        }
+        resetProductForm();
+      } catch (err) {
+        toast("Save failed — verify Firestore rules.");
+        console.error(err);
+      }
+      btn.disabled = false;
+      btn.textContent = "Save Product to Firebase";
+    });
+
+    document.getElementById("seed-starter-btn").addEventListener("click", async () => {
+      if (!confirm("Upload 12 starter products (2 per category) to Firebase?")) return;
+      try {
+        for (const p of STARTER_PRODUCTS) {
+          const { id, ...rest } = p;
+          await addDoc(collection(db, "products"), { ...rest, createdAt: Date.now(), serverTime: serverTimestamp() });
+        }
+        toast("12 Starter products uploaded!");
+      } catch (err) {
+        toast("Upload failed — check Firestore rules.");
+      }
+    });
+
+    function startLiveListeners() {
+      onSnapshot(collection(db, "products"), (snap) => {
+        products = snap.docs
+          .map((d) => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
+        setFbStatus(true);
+        renderAdminProducts();
+        updateStats();
+      }, () => setFbStatus(false, "Check Firestore Rules"));
+
+      onSnapshot(collection(db, "orders"), (snap) => {
+        orders = snap.docs
+          .map((d) => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
+        renderAdminOrders();
+        updateStats();
+      });
+
+      onSnapshot(collection(db, "inquiries"), (snap) => {
+        inquiries = snap.docs
+          .map((d) => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
+        renderInquiries();
+        updateStats();
+      });
+    }
+
+    function updateStats() {
+      document.getElementById("stat-products").textContent = products.length;
+      document.getElementById("stat-pending").textContent = orders.filter((o) => (o.status || "Pending") === "Pending").length;
+      const rev = orders.filter((o) => o.status !== "Cancelled").reduce((s, o) => s + Number(o.total || o.totalAmount || 0), 0);
+      document.getElementById("stat-revenue").textContent = pkr(rev);
+      document.getElementById("stat-inquiries").textContent = inquiries.length;
+    }
+
+    function renderAdminProducts() {
+      const q = (document.getElementById("admin-prod-search").value || "").toLowerCase();
+      const catF = document.getElementById("admin-cat-filter").value;
+      const wrap = document.getElementById("admin-products-list");
+      const list = products.filter((p) => {
+        const name = p.name || p.title || "";
+        const cat = p.category || "Ladies";
+        if (catF !== "All" && cat !== catF) return false;
+        return `${name} ${cat} ${p.subCategory || ""}`.toLowerCase().includes(q);
+      });
+      if (!list.length) {
+        wrap.innerHTML = `<p style="color:#6E6A65;">No products found in this view.</p>`;
+        return;
+      }
+      wrap.innerHTML = list
+        .map((p) => {
+          const name = p.name || p.title || "Untitled";
+          const img = p.image || p.imageUrl || "/assets/images/ladies-1.svg";
+          return `
+          <div class="admin-row">
+            <img src="${img}" alt="${name}" />
+            <div style="flex:1;min-width:180px;">
+              <strong>${name}</strong>
+              <div style="font-size:12px;color:#6E6A65;">${p.category || "Ladies"} • ${p.subCategory || "Collection"} • ${pkr(p.price)} • ${p.inStock === false ? "<span style='color:#B91C1C;'>Out of Stock</span>" : "<span style='color:#1E8E4A;'>In Stock</span>"}</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn btn-outline btn-sm" data-toggle-stock="${p.id}">${p.inStock === false ? "Mark In Stock" : "Out of Stock"}</button>
+              <button class="btn btn-outline btn-sm" data-edit-prod="${p.id}">Edit</button>
+              <button class="btn btn-sm" style="background:#FEE2E2;color:#B91C1C;" data-del-prod="${p.id}">Delete</button>
+            </div>
+          </div>`;
+        })
+        .join("");
+
+      wrap.querySelectorAll("[data-toggle-stock]").forEach((b) =>
+        b.addEventListener("click", async () => {
+          const p = products.find((x) => x.id === b.dataset.toggleStock);
+          await updateDoc(doc(db, "products", p.id), { inStock: p.inStock === false });
+          toast("Stock status updated!");
+        })
+      );
+      wrap.querySelectorAll("[data-del-prod]").forEach((b) =>
+        b.addEventListener("click", async () => {
+          if (!confirm("Delete this product permanently?")) return;
+          await deleteDoc(doc(db, "products", b.dataset.delProd));
+          toast("Product deleted.");
+        })
+      );
+      wrap.querySelectorAll("[data-edit-prod]").forEach((b) =>
+        b.addEventListener("click", () => {
+          const p = products.find((x) => x.id === b.dataset.editProd);
+          if (!p) return;
+          document.getElementById("p-edit-id").value = p.id;
+          document.getElementById("form-heading").textContent = "Edit Product: " + (p.name || p.title || "");
+          document.getElementById("p-name").value = p.name || p.title || "";
+          document.getElementById("p-slug").value = p.slug || "";
+          document.getElementById("p-category").value = CATEGORY_MAP[p.category] ? p.category : "Ladies";
+          selectedVariants = Array.isArray(p.sizes) && p.sizes.length ? [...p.sizes] : ["Standard"];
+          syncCategoryFields(false);
+          if (p.subCategory) document.getElementById("p-subcat").value = p.subCategory;
+          document.getElementById("p-spec").value = p.spec || p.fabric || "";
+          document.getElementById("p-price").value = p.price || 0;
+          document.getElementById("p-compare").value = p.comparePrice || "";
+          document.getElementById("p-desc").value = p.description || "";
+          document.getElementById("p-instock").checked = p.inStock !== false;
+          document.getElementById("p-featured").checked = p.featured !== false;
+          uploadedImages = Array.isArray(p.gallery) && p.gallery.length ? [...p.gallery] : [p.image || p.imageUrl || "/assets/images/ladies-1.svg"];
+          renderImgPreviews();
+          document.querySelector('[data-tab="add-product"]').click();
+        })
+      );
+    }
+    document.getElementById("admin-prod-search").addEventListener("input", renderAdminProducts);
+    document.getElementById("admin-cat-filter").addEventListener("change", renderAdminProducts);
+
+    function renderAdminOrders() {
+      const f = document.getElementById("order-status-filter").value;
+      const wrap = document.getElementById("admin-orders-list");
+      const list = f === "All" ? orders : orders.filter((o) => (o.status || "Pending") === f);
+      if (!list.length) {
+        wrap.innerHTML = `<p style="color:#6E6A65;">No COD orders found.</p>`;
+        return;
+      }
+      wrap.innerHTML = list
+        .map((o) => {
+          const name = o.customerName || o.name || "Customer";
+          const phone = o.phone || o.customerPhone || "";
+          const total = Number(o.total || o.totalAmount || 0);
+          const status = o.status || "Pending";
+          const items = Array.isArray(o.items)
+            ? o.items.map((i) => `${i.name || i.title} (${i.size || "Std"}) x${i.qty || 1}`).join(", ")
+            : (o.productSummary || "See Firestore doc");
+          const waPhone = phone.replace(/[^0-9]/g, "").replace(/^0/, "92");
+          const waText = `Assalam-o-Alaikum ${name}! Aapka Afzala Shopping Order ${o.orderId || o.id} (${pkr(total)} COD) status: ${status}. Shukriya!`;
+          return `
+          <div class="panel-card" style="padding:14px;margin-bottom:12px;background:#FAF5F0;">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:8px;">
+              <div><strong>${o.orderId || o.id}</strong> — ${name} (${phone})</div>
+              <div><strong>${pkr(total)}</strong> (COD)</div>
+            </div>
+            <div style="font-size:13px;color:#3D433A;margin-bottom:6px;"><strong>Items:</strong> ${items}</div>
+            <div style="font-size:13px;color:#6E6A65;margin-bottom:10px;"><strong>Address:</strong> ${o.address || ""}, ${o.city || ""} ${o.notes ? "• Note: " + o.notes : ""}</div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+              <select class="filter-select" data-order-status="${o.id}">
+                ${["Pending", "Confirmed", "Dispatched", "Delivered", "Cancelled"]
+                  .map((s) => `<option value="${s}" ${status === s ? "selected" : ""}>${s}</option>`)
+                  .join("")}
+              </select>
+              ${waPhone ? `<a href="https://wa.me/${waPhone}?text=${encodeURIComponent(waText)}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">WhatsApp Customer</a>` : ""}
+            </div>
+          </div>`;
+        })
+        .join("");
+
+      wrap.querySelectorAll("[data-order-status]").forEach((sel) =>
+        sel.addEventListener("change", async () => {
+          await updateDoc(doc(db, "orders", sel.dataset.orderStatus), { status: sel.value });
+          toast("Order status updated!");
+        })
+      );
+    }
+    document.getElementById("order-status-filter").addEventListener("change", renderAdminOrders);
+
+    function renderInquiries() {
+      const wrap = document.getElementById("admin-inquiries-list");
+      if (!inquiries.length) {
+        wrap.innerHTML = `<p style="color:#6E6A65;">No customer contact messages yet.</p>`;
+        return;
+      }
+      wrap.innerHTML = inquiries
+        .map(
+          (m) => `
+          <div class="panel-card" style="padding:14px;margin-bottom:10px;background:#FAF5F0;">
+            <strong>${m.subject || "Inquiry"}</strong> — ${m.name} (${m.phone || ""} ${m.email || ""})
+            <p style="font-size:14px;color:#3D433A;margin:6px 0 0;">${m.message}</p>
+          </div>`
+        )
+        .join("");
+    }
+
+    function fillSettingsForm() {
+      document.getElementById("s-wa").value = settings.whatsappNumber || "923238798058";
+      document.getElementById("s-email").value = settings.email || "";
+      document.getElementById("s-khi-fee").value = settings.karachiFee ?? 250;
+      document.getElementById("s-out-fee").value = settings.outstationFee ?? 300;
+      document.getElementById("s-free").value = settings.freeShippingAbove ?? 5000;
+      document.getElementById("s-bar").value = settings.announcement || "";
+      document.getElementById("s-adsense").value = settings.adsenseClientId || "";
+    }
+
+    document.getElementById("settings-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const newPass = document.getElementById("s-pass").value.trim();
+      const updated = {
+        brandName: "Afzala Shopping",
+        whatsappNumber: document.getElementById("s-wa").value.trim().replace(/[^0-9]/g, "") || "923238798058",
+        email: document.getElementById("s-email").value.trim(),
+        karachiFee: Number(document.getElementById("s-khi-fee").value) || 250,
+        outstationFee: Number(document.getElementById("s-out-fee").value) || 300,
+        freeShippingAbove: Number(document.getElementById("s-free").value) || 5000,
+        announcement: document.getElementById("s-bar").value.trim(),
+        adminPassword: newPass || settings.adminPassword || DEFAULT_SETTINGS.adminPassword,
+        adsenseClientId: document.getElementById("s-adsense").value.trim()
+      };
+      try {
+        await setDoc(doc(db, "settings", SETTINGS_DOC_ID), updated, { merge: true });
+        settings = updated;
+        document.getElementById("s-pass").value = "";
+        toast("Settings saved to Firebase!");
+      } catch (err) {
+        toast("Error saving settings — check Firestore rules.");
+      }
+    });
+
+    fetchSettings();
+  </script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 560" width="460" height="560">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F4F6F3"/>
+      <stop offset="100%" stop-color="#DFE5DC"/>
+    </linearGradient>
+  </defs>
+  <rect width="460" height="560" fill="url(#bg)"/>
+  <circle cx="230" cy="232" r="152" fill="#FFFFFF" opacity="0.5"/>
+  
+        <path d="M196 108 L264 108 L280 154 L274 345 L186 345 L180 154 Z" fill="#3D433A" opacity="0.9"/>
+        <line x1="230" y1="114" x2="230" y2="192" stroke="#FAF5F0" stroke-width="4" opacity="0.85"/>
+        <circle cx="230" cy="138" r="3" fill="#FAF5F0"/>
+        <circle cx="230" cy="158" r="3" fill="#FAF5F0"/>
+        <circle cx="230" cy="178" r="3" fill="#FAF5F0"/>
+        <path d="M196 108 L150 180 L170 194 L192 154" fill="#3D433A" opacity="0.78"/>
+        <path d="M264 108 L310 180 L290 194 L268 154" fill="#3D433A" opacity="0.78"/>
+        
+  <rect x="34" y="426" width="392" height="96" rx="12" fill="#FFFFFF" opacity="0.94"/>
+  <text x="230" y="464" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#3D433A" text-anchor="middle">Olive Karachi Cotton Kurta</text>
+  <text x="230" y="492" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="600" fill="#9C5E58" text-anchor="middle">Gents Summer Kurta • Afzala Shopping</text>
+</svg>

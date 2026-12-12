@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 560" width="460" height="560">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FAF5F0"/>
+      <stop offset="100%" stop-color="#F3E1DC"/>
+    </linearGradient>
+  </defs>
+  <rect width="460" height="560" fill="url(#bg)"/>
+  <circle cx="230" cy="232" r="152" fill="#FFFFFF" opacity="0.5"/>
+  
+        <path d="M208 108 L252 108 L266 158 L298 358 L162 358 L194 158 Z" fill="#9C5E58" opacity="0.9"/>
+        <path d="M208 108 Q230 130 252 108" fill="none" stroke="#FAF5F0" stroke-width="4"/>
+        <line x1="191" y1="184" x2="269" y2="184" stroke="#FAF5F0" stroke-width="3" opacity="0.8"/>
+        <path d="M194 158 L160 206 L178 219 L199 184" fill="#9C5E58" opacity="0.78"/>
+        <path d="M266 158 L300 206 L282 219 L261 184" fill="#9C5E58" opacity="0.78"/>
+        
+  <rect x="34" y="426" width="392" height="96" rx="12" fill="#FFFFFF" opacity="0.94"/>
+  <text x="230" y="464" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#3D433A" text-anchor="middle">Blush Embroidered Lawn</text>
+  <text x="230" y="492" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="600" fill="#9C5E58" text-anchor="middle">Ladies 3-Piece • Afzala Shopping</text>
+</svg>
